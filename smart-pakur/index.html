@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Pakur · Civic reports</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="translations.js"></script>
+    <script defer src="language.js"></script>
+    <script defer src="defaults.js"></script>
+    <script defer src="directory.js"></script>
+    <script defer src="feed.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#report"
+          ><span class="brand-icon" aria-hidden="true">P</span>Smart Pakur</a
+        >
+        <label class="language-picker">
+          <span aria-hidden="true">◎</span><span class="sr-only">Language</span>
+          <select id="language" aria-label="Language" translate="no">
+            <option value="en" lang="en">English</option>
+            <option value="hi" lang="hi">हिन्दी</option>
+            <option value="bn" lang="bn">বাংলা</option>
+            <option value="ur" lang="ur" dir="rtl">اردو</option>
+          </select>
+        </label>
+        <nav aria-label="Main navigation">
+          <a id="reportTab" href="#report">Report an issue</a
+          ><a id="boardTab" href="#board">Public board</a
+          ><a id="dashboardTab" href="#dashboard">Dashboard</a
+          ><a id="safetyTab" href="#safety">Safety numbers</a
+          ><a id="inboxTab" href="#inbox">My reports <span id="count">0</span></a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="banner" id="hero" aria-label="Pakur landmarks" aria-roledescription="carousel">
+        <div class="landmark-strip" id="landmarks" dir="ltr" tabindex="0" aria-label="Swipe or use the arrow keys to explore Pakur landmarks">
+          <img src="places/tower.webp" alt="" fetchpriority="high" data-place="tower" />
+        </div>
+        <div class="hero-text">
+          <small>Pakur · Jharkhand</small>
+          <h1 id="homeHeading">Our <i>Pakur.</i></h1>
+          <p id="homeIntro">Report a problem in your neighbourhood, follow its progress and find the numbers you need.</p>
+          <div class="hero-actions">
+            <a class="action" href="#form">New report ↗</a>
+            <a class="outline" href="#safety">Safety numbers</a>
+          </div>
+        </div>
+        <div class="landmark-caption">
+          <div id="placeCaption" aria-live="off">
+            <b id="placeTitle">Martello Tower</b>
+            <span id="placeFact">This historic tower in Sidho Kanho Murmu Park is linked to the Santhal Hul uprising.</span>
+          </div>
+          <div class="landmark-tools">
+            <a id="placeSource" href="https://pakur.nic.in/gallery/sidho-kanho-murmu-park/" target="_blank" rel="noreferrer">Photo source ↗</a>
+            <span id="slide" dir="ltr">1 / 8</span>
+            <button type="button" id="placePlay" aria-label="Pause landmark slideshow" title="Pause landmark slideshow">Ⅱ</button>
+          </div>
+        </div>
+      </section>
+      <section id="stats">
+        <div class="section-heading">
+          <h2>Complaint dashboard</h2>
+          <span id="scope" role="status">Demo totals</span>
+        </div>
+        <div class="metrics">
+          <div><small>Total complaints</small><strong id="total">—</strong></div>
+          <div><small>Pending</small><strong id="pending">—</strong></div>
+          <div><small>Solved</small><strong id="solved">—</strong></div>
+        </div>
+      </section>
+      <section id="dashboardPanel" hidden class="panel">
+        <h2>Resolution progress</h2>
+        <p id="progressText" role="status"></p>
+        <progress id="progress" max="100" value="0"></progress>
+        <p>
+          Totals include earlier demo complaints. To see photos and locations,
+          <a href="#board">open the public board</a>.
+        </p>
+        <button type="button" id="refresh">Refresh counts</button>
+      </section>
+      <section id="boardPanel" hidden class="panel">
+        <div class="section-heading">
+          <h2>Neighbourhood public board</h2>
+          <button type="button" id="reloadFeed">Refresh reports</button>
+        </div>
+        <p>
+          Has an issue been fixed? Open its pending report and add a new photo and a short update.
+        </p>
+        <p id="feedNote" role="status"></p>
+        <div id="feed" class="feed"></div>
+        <button type="button" id="more" hidden>Show more reports</button>
+      </section>
+      <section id="safetyPanel" hidden class="panel">
+        <div class="section-heading">
+          <h2>Safety numbers</h2>
+          <a class="emergency" href="tel:112">Emergency · 112 ↗</a>
+        </div>
+        <p>
+          Find district, state and national services. Tap a number to open your phone dialler.
+        </p>
+        <label class="label" for="search">Search by name, place, service or number</label
+        ><input type="search" id="search" placeholder="Try women’s helpline, fire or Hiranpur" />
+        <div id="filters" class="filters" aria-label="Directory categories"></div>
+        <p id="results" role="status"></p>
+        <div id="contacts"></div>
+        <p class="fine">
+          Sources checked on 28 November 2026. Hospital scheme numbers are for enquiries. For an emergency ambulance, dial 108.
+        </p>
+      </section>
+      <div id="reportPanel" class="layout">
+        <form id="form">
+          <h2>New report</h2>
+          <p class="privacy">
+            <b>Your privacy</b><br />Everyone can see the photo, location and description. You can report anonymously. Keep faces, number plates and personal details out of your report.
+          </p>
+          <fieldset>
+            <legend>Choose an issue</legend>
+            <div class="choices">
+              <label
+                ><input required type="radio" name="issue" value="Sadak ka gaddha" checked /><span
+                  >Pothole</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="issue" value="Band naali" /><span
+                  >Blocked drain</span
+                ></label
+              >
+              <label><input type="radio" name="issue" value="Kachra" /><span>Rubbish</span></label>
+              <label><input type="radio" name="issue" value="Anya" /><span>Other</span></label>
+            </div>
+          </fieldset>
+          <label class="label" for="location">Location or landmark</label>
+          <input
+            dir="auto" id="location"
+            name="location"
+            type="text"
+            required
+            maxlength="140"
+            placeholder="For example, near Town Hall, Pakur"
+          />
+          <label class="label" for="photo">Photo of the issue</label>
+          <label class="upload"
+            ><input
+              id="photo"
+              name="photo"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              required
+            /><img id="preview" alt="Selected photo" hidden /><span
+              class="camera"
+              aria-hidden="true"
+              >▣</span
+            ><span
+              ><b id="filename">Choose a photo</b><small>JPG, PNG or WebP · up to 10 MB</small></span
+            ></label
+          >
+          <label class="label" for="details">More details <em>(optional)</em></label>
+          <textarea
+            dir="auto" id="details"
+            name="details"
+            maxlength="500"
+            rows="2"
+            placeholder="What is the problem here?"
+          ></textarea>
+          <p id="error" role="alert"></p>
+          <button type="submit" id="submit">Post to the public board <span>→</span></button>
+        </form>
+        <aside>
+          <small>REPORT GUIDE</small>
+          <h2>How it works</h2>
+          <ol>
+            <li>
+              <b>Choose a photo</b>
+              <p>Take a photo that clearly shows the issue.</p>
+            </li>
+            <li>
+              <b>Give the location</b>
+              <p>Name the road, neighbourhood or a nearby landmark.</p>
+            </li>
+            <li>
+              <b>Follow the report</b>
+              <p>Check the public board to see whether the issue is pending or solved.</p>
+            </li>
+          </ol>
+          <div class="note">
+            <b>Annual function demo</b>
+            <p>
+              Reports appear on this student project’s public board. The district office does not receive them.
+            </p>
+          </div>
+        </aside>
+      </div>
+      <section id="inboxPanel" hidden>
+        <p id="receipt" role="status"></p>
+        <h2>My reports</h2>
+        <p>
+          New reports appear on the public board. This browser keeps your receipts and earlier private reports here.
+        </p>
+        <div id="reports"></div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>Smart Pakur · Student project</span
+      ><a href="smart-pakur.zip" download>Offline demo ZIP ↓</a>
+    </footer>
+  </body>
+</html>
